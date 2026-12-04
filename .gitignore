@@ -1,0 +1,6 @@
+﻿.superpowers/
+node_modules/
+.vercel/
+*.log
+lighthouse-*.html
+lighthouse-*.json
