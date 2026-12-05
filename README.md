@@ -15,26 +15,16 @@ tests/check.mjs     content / SEO / accessibility checks
 
 Double-click `index.html`, or serve the folder (`npx serve .`) and open http://localhost:3000.
 
-## Before launch: fill in the placeholders
+## Before launch
 
-Everything still to write is marked with `data-placeholder` and shows a red dashed outline on the page.
-Search `index.html` for `data-placeholder`:
-
-| Where | What to add |
-|---|---|
-| Services → ERP card | Which ERP and what you do with it |
-| Work → both projects | 2–3 line description, stack tags, repository link |
-| Certification | Badge image at `assets/aws-saa-badge.png` (replace the TODO `<span>` with `<img src="assets/aws-saa-badge.png" alt="AWS Certified Solutions Architect – Associate badge" width="180" height="180">`) and your Credly verify URL |
-| About | Confirm or rewrite the text, then delete the "draft" line |
-| Contact | LinkedIn and GitHub URLs |
-
-Remove each `data-placeholder` attribute once its content is real, then run:
+All content is filled in. Run the release check before every deploy:
 
 ```
 node tests/check.mjs --release
 ```
 
-It must print `PASS` with no placeholders left.
+It must print `PASS`. If you add unfinished content, mark it with a `data-placeholder`
+attribute so this check blocks the release until it is done.
 
 ## Deploy on Vercel
 
