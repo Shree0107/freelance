@@ -3,19 +3,19 @@
 /* ---------- Fonts (self-hosted, latin) ---------- */
 @font-face {
   font-family: "Space Grotesk";
-  src: url("/assets/fonts/spacegrotesk.woff2") format("woff2");
+  src: url("../assets/fonts/spacegrotesk.woff2") format("woff2");
   font-weight: 300 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url("/assets/fonts/inter.woff2") format("woff2");
+  src: url("../assets/fonts/inter.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("/assets/fonts/jetbrainsmono.woff2") format("woff2");
+  src: url("../assets/fonts/jetbrainsmono.woff2") format("woff2");
   font-weight: 100 800;
   font-display: swap;
 }
@@ -217,9 +217,9 @@ main, .site-footer { position: relative; z-index: 1; }
   padding-block: clamp(3.5rem, 9vw, 7.5rem) clamp(4rem, 8vw, 6rem);
   border-bottom: 1px solid var(--line);
 }
-.hero-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
 @media (min-width: 960px) {
-  .hero-grid { grid-template-columns: 1.08fr 1fr; }
+  .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
 }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 0.6rem;

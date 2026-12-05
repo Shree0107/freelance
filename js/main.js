@@ -1,4 +1,5 @@
 // shreeops.com — progressive enhancement only. Every section works without this file.
+"use strict";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -48,7 +49,7 @@ function initScrollSpy() {
 }
 
 /* ---------- Hero terminal: types commands, prints results ---------- */
-export async function initTerminal(el) {
+async function initTerminal(el) {
   if (!el || reduceMotion.matches) return; // static, complete text is already in the HTML
   const lines = [...el.querySelectorAll(".t-line")];
   // Command lines: the text after the "$" prompt gets typed character by character.
@@ -83,7 +84,7 @@ export async function initTerminal(el) {
 }
 
 /* ---------- Pipeline: lights up each stage in sequence, loops while visible ---------- */
-export function initPipeline(el) {
+function initPipeline(el) {
   if (!el) return;
   const stages = [...el.querySelectorAll(".stage")];
   const status = document.querySelector("[data-pipeline-status]");
@@ -133,17 +134,21 @@ export function initPipeline(el) {
     setStatus(finished);
     return;
   }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting && !document.hidden;
+  let inView = false;
+  const update = () => {
+    visible = inView && !document.hidden;
     if (visible) run();
+  };
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    update();
   }, { threshold: 0.35 }).observe(el);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) visible = false;
-  });
+  // Pause in background tabs, resume on return.
+  document.addEventListener("visibilitychange", update);
 }
 
 /* ---------- Fade sections in as they scroll into view ---------- */
-export function initReveal() {
+function initReveal() {
   const items = document.querySelectorAll(".reveal");
   if (reduceMotion.matches || !("IntersectionObserver" in window)) {
     items.forEach((el) => el.classList.add("is-visible"));
@@ -164,7 +169,7 @@ export function initReveal() {
 }
 
 /* ---------- Soft glow following the pointer (mouse/trackpad only) ---------- */
-export function initSpotlight() {
+function initSpotlight() {
   const el = document.querySelector(".spotlight");
   if (!el || reduceMotion.matches || !window.matchMedia("(pointer: fine)").matches) return;
   let frame = 0;
